@@ -11,6 +11,6 @@ export default defineConfig({
     // copy: [{ from: 'lib/assets', to: 'dist' }],
     deps: {
         onlyBundle: false,
-        alwaysBundle: [/^(sanitize-html|htmlparser2|entities|domhandler|domutils|dom-serializer|domelementtype)(\/|$)/],
+        alwaysBundle: [/^(sanitize-html|htmlparser2|entities|domhandler|domutils|dom-serializer|domelementtype|header-generator|zod)(\/|$)/],
     },
 });
