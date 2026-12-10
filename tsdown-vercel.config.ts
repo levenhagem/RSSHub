@@ -1,8 +1,4 @@
-import { createRequire } from 'node:module';
-
 import { defineConfig } from 'tsdown';
-
-const require = createRequire(import.meta.url);
 
 export default defineConfig({
     entry: ['./lib/server.ts'],
@@ -13,12 +9,12 @@ export default defineConfig({
     shims: true,
     clean: true,
     // copy: [{ from: 'lib/assets', to: 'dist' }],
-    // Ensure CJS packages that require ESM dependencies use a compatible entry.
-    alias: {
-        zod: require.resolve('zod'),
-    },
     deps: {
         onlyBundle: false,
-        alwaysBundle: [/^(sanitize-html|htmlparser2|entities|domhandler|domutils|dom-serializer|domelementtype|header-generator|zod)(\/|$)/],
+        // Keep zod external: the bundled CommonJS header-generator must resolve
+        // zod's CommonJS export (index.cjs) through Node's require condition.
+        // Inlining zod selects its ESM entry (index.js), causing ERR_REQUIRE_ESM.
+        neverBundle: ['zod'],
+        alwaysBundle: [/^(sanitize-html|htmlparser2|entities|domhandler|domutils|dom-serializer|domelementtype|header-generator)(\/|$)/],
     },
 });
